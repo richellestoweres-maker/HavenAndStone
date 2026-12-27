@@ -1,2 +1,2 @@
-# Haven & Stone
-Objects for a home well lived.
+# Parlor & Oak
+Furniture and objects for a home well lived.
