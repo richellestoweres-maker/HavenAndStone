@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elmpointe</title>
+<meta name="description" content="Furniture, lighting, textiles and décor from Elmpointe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500&family=Libre+Baskerville&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=3">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 <body data-page="product">
@@ -16,15 +18,15 @@
 <main class="wrap">
   <div id="pdp-root"></div>
   <section style="padding-bottom:80px">
-    <div class="section-head"><h2>You May Also Like</h2><a class="link-arrow" href="shop.html">Shop all</a></div>
+    <div class="section-head"><h2>Pair it with</h2><a class="ul" href="shop.html">Shop all</a></div>
     <div class="grid-4" id="related"></div>
   </section>
 </main>
 
 <div id="site-footer"></div>
 
-<script src="js/products.js"></script>
-<script src="js/main.js"></script>
+<script src="js/products.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 <script>
 (function () {
   var id = new URLSearchParams(location.search).get("id");
@@ -35,11 +37,11 @@
 
   var color = p.swatches[0][0], qty = 1;
   document.getElementById("pdp-root").innerHTML =
-    '<div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="shop.html?filter=' + p.category + '">' + catName + "</a> &nbsp;/&nbsp; " + HS.esc(p.name) + "</div>" +
+    '<div class="crumbs"><a href="index.html">Home</a> / <a href="shop.html?filter=' + p.category + '">' + catName + "</a> / " + HS.esc(p.name) + "</div>" +
     '<div class="pdp">' +
       '<div class="pdp-img"><img src="' + p.img + '" alt="' + HS.esc(p.name) + '"></div>' +
       '<div class="pdp-info">' +
-        '<div class="eyebrow">Collection No. 01</div>' +
+        '<div class="eyebrow">The ' + HS_ROOMS[p.rooms[0]][0] + " Collection</div>" +
         "<h1>" + HS.esc(p.name) + "</h1>" +
         '<div class="price">' + HS.money(p.price) + "</div>" +
         '<p class="desc">' + HS.esc(p.desc) + "</p>" +
@@ -49,11 +51,11 @@
         }).join("") + "</div>" +
         '<div class="buy"><div class="qty"><button id="minus" aria-label="Decrease quantity">&minus;</button><span id="qty">1</span><button id="plus" aria-label="Increase quantity">+</button></div>' +
         '<button class="btn btn-solid" id="add">Add to Bag</button></div>' +
-        '<p class="ship-note">' + HS.esc(p.ships) + (p.price >= 150 ? " Ships free." : " Free shipping on orders over $150.") + "</p>" +
+        '<button class="btn wide" id="save">Save to favorites</button>' +
+        '<p class="ship-note">This is a sample piece shown while we build our collection. Details, photo and price will change before we open.</p>' +
         '<div class="details">' +
           '<details open><summary>Details &amp; Dimensions</summary><ul>' + p.details.map(function (d) { return "<li>" + HS.esc(d) + "</li>"; }).join("") + "</ul></details>" +
-          "<details><summary>Materials &amp; Care</summary><p>We choose real, substantial materials wherever we can. Natural stone, stoneware, solid wood and linen will show slight variation from piece to piece. That is part of their character.</p></details>" +
-          "<details><summary>Shipping &amp; Returns</summary><p>Smaller pieces ship from our studio. Furniture, lighting and mirrors ship directly from the maker. Unused items may be returned within 30 days of delivery.</p></details>" +
+          "<details><summary>Shipping &amp; Returns</summary><p>Shipping times, costs and our return policy will be posted here before the store opens.</p></details>" +
         "</div>" +
       "</div>" +
     "</div>";
@@ -69,6 +71,8 @@
   document.getElementById("minus").addEventListener("click", function () { qty = Math.max(1, qty - 1); document.getElementById("qty").textContent = qty; });
   document.getElementById("plus").addEventListener("click", function () { qty = Math.min(20, qty + 1); document.getElementById("qty").textContent = qty; });
   document.getElementById("add").addEventListener("click", function () { HS.addToBag(p.id, qty, color); HS.openBag(); });
+
+  document.getElementById("save").addEventListener("click", function () { HS.toast(HS.toggleSaved(p.id) ? "Saved to your favorites" : "Removed from favorites"); });
 
   var rel = HS_PRODUCTS.filter(function (x) { return x.id !== p.id; })
     .sort(function (a, b) { return (b.rooms.some(function (r) { return p.rooms.indexOf(r) > -1; }) ? 1 : 0) - (a.rooms.some(function (r) { return p.rooms.indexOf(r) > -1; }) ? 1 : 0); })

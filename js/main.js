@@ -33,15 +33,11 @@
 
   /* ---------- header ---------- */
   var nav = [
-    ["shop.html?filter=new", "New", "new"],
-    ["collection.html", "The Collection", "collection"],
-    ["shop.html", "Shop All", "shop"],
-    ["shop.html?filter=objects", "Objects", "objects"],
-    ["shop.html?filter=textiles", "Textiles", "textiles"],
-    ["shop.html?filter=table", "Kitchen & Table", "table"],
-    ["shop.html?filter=lighting", "Lighting", "lighting"],
-    ["shop.html?filter=mirrors", "Mirrors", "mirrors"],
     ["shop.html?filter=furniture", "Furniture", "furniture"],
+    ["shop.html?filter=decor", "Décor", "decor"],
+    ["shop.html?filter=lighting", "Lighting", "lighting"],
+    ["shop.html?filter=textiles", "Textiles", "textiles"],
+    ["collection.html", "Collections", "collection"],
     ["story.html", "Our Story", "story"]
   ];
   var current = page;
@@ -51,43 +47,40 @@
   var header = document.getElementById("site-header");
   if (header) {
     header.outerHTML =
-      '<div class="announce">Free shipping on orders over $150 &nbsp;&middot;&nbsp; Beautiful things for a home well lived</div>' +
+      '<div class="announce">Opening soon. Inspired by home.</div>' +
       '<header class="site-header"><div class="wrap">' +
       '<div class="header-top">' +
-      '<div><button class="menu-btn" aria-label="Open menu" aria-expanded="false">' + ICON.menu + '</button>' +
-      '<form class="search" action="shop.html" role="search">' + ICON.search.replace("<svg", '<svg width="16" height="16" style="stroke:#2e2925;fill:none;stroke-width:1.4"') +
-      '<input name="q" type="search" placeholder="Search..." aria-label="Search"></form></div>' +
-      '<a class="logo" href="index.html"><span class="word">ELMPOINTE</span><span class="tag">Furniture for a home well lived</span></a>' +
+      '<div class="left"><button class="menu-btn" aria-label="Open menu" aria-expanded="false">' + ICON.menu + '</button><span class="tagline">Furniture &amp; Interiors</span></div>' +
+      '<a class="logo" href="index.html">ELMPOINTE</a>' +
       '<div class="icons">' +
-      '<a class="acct" href="story.html" aria-label="About us">' + ICON.user + '</a>' +
-      '<a href="shop.html?filter=saved" aria-label="Saved items">' + ICON.heart + '</a>' +
-      '<button class="bag-btn" aria-label="Open bag">' + ICON.bag + '<span class="bag-count"></span></button>' +
+      '<button class="search-btn" aria-label="Search" aria-expanded="false">' + ICON.search + '</button>' +
+      '<a class="fav" href="shop.html?filter=saved" aria-label="Saved pieces">' + ICON.heart + '</a>' +
+      '<button class="bag-btn" aria-label="Open bag">' + ICON.bag + '<span class="bag-count">0</span></button>' +
       '</div></div>' +
       '<nav class="main-nav" aria-label="Main"><ul>' +
       nav.map(function (n) {
         return '<li><a href="' + n[0] + '"' + (current === n[2] ? ' class="active"' : "") + ">" + n[1] + "</a></li>";
       }).join("") +
-      "</ul></nav></div></header>";
+      '</ul></nav><form class="search" action="shop.html" role="search"><input name="q" type="search" placeholder="What are you looking for?" aria-label="Search"><button type="submit">Search</button></form></div></header>';
+    var sb = document.querySelector(".search-btn"), sf = document.querySelector(".search");
+    sb.addEventListener("click", function () {
+      var open = sf.classList.toggle("open");
+      sb.setAttribute("aria-expanded", open);
+      if (open) sf.querySelector("input").focus();
+    });
   }
 
   /* ---------- footer ---------- */
   var footer = document.getElementById("site-footer");
   if (footer) {
     footer.outerHTML =
-      '<section class="newsletter"><div class="wrap">' +
-      '<div class="eyebrow">The Elmpointe Letter</div>' +
-      "<h2>Be the first to see Collection No. 01</h2>" +
-      "<p>New arrivals, styling notes and quiet inspiration for a home well lived. Never more than twice a month.</p>" +
-      '<form class="news-form"><input type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Join</button></form>' +
-      '<div class="news-note" aria-live="polite"></div>' +
-      "</div></section>" +
       '<footer class="site-footer"><div class="wrap"><div class="foot-grid">' +
-      '<div><div class="word">ELMPOINTE</div><p>Timeless furnishings, thoughtful objects and natural textures, gathered for a home that feels collected, not decorated.</p></div>' +
-      '<div><h4>Shop</h4><ul><li><a href="shop.html?filter=new">New Arrivals</a></li><li><a href="collection.html">Collection No. 01</a></li><li><a href="shop.html?filter=objects">Objects</a></li><li><a href="shop.html?filter=textiles">Textiles</a></li><li><a href="shop.html?filter=furniture">Furniture</a></li></ul></div>' +
-      '<div><h4>Rooms</h4><ul><li><a href="shop.html?room=kitchen">The Kitchen</a></li><li><a href="shop.html?room=living">The Living Room</a></li><li><a href="shop.html?room=table">The Table</a></li><li><a href="shop.html?room=bedroom">The Bedroom</a></li></ul></div>' +
-      '<div><h4>About</h4><ul><li><a href="story.html">Our Story</a></li><li><a href="story.html#materials">Our Materials</a></li><li><a href="story.html#home-edit">The Home Edit</a></li><li><a href="mailto:hello@johnnieandjane.com">Contact</a></li></ul></div>' +
+      '<div><div class="word">ELMPOINTE</div><p>Furniture, linens and décor for a home that feels like yours.</p></div>' +
+      '<div><h4>Explore</h4><ul><li><a href="shop.html">Shop all</a></li><li><a href="collection.html">Collections</a></li><li><a href="story.html">Our story</a></li><li><a href="story.html#home-edit">The Home Edit</a></li></ul></div>' +
+      '<div><h4>Shop by room</h4><ul><li><a href="shop.html?room=living">Living room</a></li><li><a href="shop.html?room=bedroom">Bedroom</a></li><li><a href="shop.html?room=office">Office &amp; den</a></li><li><a href="shop.html?room=dining">Dining room</a></li></ul></div>' +
+      '<div><h4>Stay in touch</h4><p>Want to know when we open? Send us a note.</p><a class="ul" href="mailto:hello@johnnieandjane.com?subject=Tell%20me%20when%20Elmpointe%20opens">Email us</a></div>' +
       "</div>" +
-      '<div class="foot-base"><span>&copy; ' + new Date().getFullYear() + " Elmpointe. All rights reserved.</span><span>Made in Texas</span></div>" +
+      '<div class="foot-base"><span>&copy; ' + new Date().getFullYear() + " Elmpointe</span><span>Opening soon. Products, photos and prices are samples.</span></div>" +
       "</div></footer>";
   }
 
@@ -123,7 +116,6 @@
     var n = bag.reduce(function (s, l) { return s + l.qty; }, 0);
     var el = document.querySelector(".bag-count");
     el.textContent = n;
-    el.classList.toggle("show", n > 0);
   }
 
   function addToBag(id, qty, color) {
@@ -156,7 +148,7 @@
         (l.color ? esc(l.color) + " &middot; " : "") + "Qty " + l.qty + '</div><button class="rm" data-i="' + i + '">Remove</button></div><div>' + money(p.price * l.qty) + "</div></div>";
     }).join("");
     foot.innerHTML = '<div class="subtotal"><span>Subtotal</span><span>' + money(total) + "</span></div>" +
-      "<small>" + (total >= 150 ? "Your order ships free." : "Add " + money(150 - total) + " more for free shipping.") + "</small>" +
+      "<small>Sample pieces and prices. Orders open when we launch.</small>" +
       '<button class="btn btn-solid checkout">Checkout</button>';
     body.querySelectorAll(".rm").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -168,7 +160,7 @@
       });
     });
     foot.querySelector(".checkout").addEventListener("click", function () {
-      toast("Checkout opens with our launch. Join the list below to hear first.");
+      toast("Checkout opens when we launch.");
     });
   }
 
@@ -181,6 +173,7 @@
     save("hs_saved", s);
     return i === -1;
   }
+  window.HS.toggleSaved = toggleSaved;
   window.HS.saved = function () { return load("hs_saved"); };
 
   document.addEventListener("click", function (e) {
@@ -195,13 +188,24 @@
   /* ---------- product card ---------- */
   window.HS.card = function (p) {
     return '<a class="card" href="product.html?id=' + p.id + '">' +
-      '<div class="ph">' + (p.isNew ? '<span class="badge">New</span>' : "") +
+      '<div class="ph">' + (p.sample ? '<span class="badge">Sample</span>' : p.isNew ? '<span class="badge">New</span>' : "") +
       '<button class="wish' + (isSaved(p.id) ? " on" : "") + '" data-id="' + p.id + '" aria-label="Save ' + esc(p.name) + '">' + ICON.heart + "</button>" +
       '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy"></div>' +
-      "<h3>" + esc(p.name) + '</h3><div class="price">' + money(p.price) + "</div>" +
-      '<div class="swatches">' + p.swatches.map(function (s) {
-        return '<i style="background:' + s[1] + '" title="' + esc(s[0]) + '"></i>';
-      }).join("") + "</div></a>";
+      "<h3>" + esc(p.name) + '</h3><div class="mat">' + esc(p.short) + '</div><div class="price">' + money(p.price) + "</div></a>";
+  };
+
+  /* ---------- shop the look ---------- */
+  window.HS.look = function () {
+    var ids = ["walnut-coffee-table", "rhea-table-lamp", "linen-pillow", "terrain-vessel"];
+    document.getElementById("look-list").innerHTML = ids.map(function (id) {
+      var p = byId(id);
+      return '<li><a href="product.html?id=' + id + '"><img src="' + p.img + '" alt=""><span>' + esc(p.name) + "</span><b>" + money(p.price) + "</b></a></li>";
+    }).join("");
+    document.getElementById("add-look").addEventListener("click", function () {
+      ids.forEach(function (id) { addToBag(id, 1, byId(id).swatches[0][0]); });
+      toast("The Hudson living room was added to your bag");
+      openBag();
+    });
   };
 
   /* ---------- menu + newsletter ---------- */
@@ -210,13 +214,6 @@
     var n = document.querySelector(".main-nav");
     var open = n.classList.toggle("open");
     mb.setAttribute("aria-expanded", open);
-  });
-
-  var nf = document.querySelector(".news-form");
-  if (nf) nf.addEventListener("submit", function (e) {
-    e.preventDefault();
-    nf.querySelector("input").value = "";
-    document.querySelector(".news-note").textContent = "Thank you. You're on the list for Collection No. 01.";
   });
 
   updateCount();
